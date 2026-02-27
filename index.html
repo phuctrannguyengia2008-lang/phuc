@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phúc</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        /* Ảnh nền mờ */
+        .bg-image {
+            background-image: url('profile_photo.jpg');
+            height: 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            filter: blur(8px);
+            -webkit-filter: blur(8px);
+            transform: scale(1.1);
+        }
+
+        /* Container chứa nội dung */
+        .content {
+            position: absolute;
+            top: 55%; /* Đặt thấp hơn một chút để trồi lên */
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 90%;
+            max-width: 500px;
+            z-index: 2;
+            opacity: 0;
+            /* Tăng thời gian lên 2.5s để chậm hơn */
+            animation: slideUpFade 2.5s ease-out forwards;
+        }
+
+        /* Hiệu ứng trồi lên và hiện dần */
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                top: 60%; /* Bắt đầu từ vị trí thấp hơn */
+            }
+            to {
+                opacity: 1;
+                top: 50%; /* Kết thúc ở giữa màn hình */
+            }
+        }
+
+        h1 {
+            font-size: 50px;
+            margin: 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 22px;
+            margin: 20px 0;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+            line-height: 1.4;
+        }
+
+        .links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .link-button {
+            display: inline-block;
+            padding: 12px 25px;
+            text-decoration: none;
+            color: white;
+            border-radius: 30px;
+            font-weight: bold;
+            background-color: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.4);
+            transition: all 0.5s ease; /* Chuyển động hover cũng chậm lại */
+        }
+
+        .link-button:hover {
+            background-color: rgba(255,255,255,0.3);
+            transform: translateY(-5px); /* Trồi lên cao hơn khi hover */
+        }
+
+        .bio-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: rgba(181, 137, 0, 0.7);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.5s ease;
+        }
+
+        .bio-button:hover {
+            background-color: rgba(181, 137, 0, 1);
+            transform: translateY(-5px);
+        }
+
+        /* CSS cho popup tiểu sử */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            color: #333;
+            margin: 15% auto;
+            padding: 40px;
+            border-radius: 15px;
+            width: 70%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            /* Hiệu ứng trồi lên cho popup */
+            animation: slideInPopup 0.8s ease;
+        }
+
+        @keyframes slideInPopup {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-image"></div>
+
+    <div class="content">
+        <h1>Phúc</h1>
+        
+        <p class="quote">"Thế giới vốn ồn ào, tôi chọn lắng nghe nó bằng sự lặng lẽ của chính mình."</p>
+
+        <div class="links">
+            <a href="https://www.facebook.com/share/1AV9TNpzGW/" class="link-button" target="_blank">Facebook</a>
+            <a href="https://www.tiktok.com/@thanghenhaynhot?_r=1&_t=ZS-94GbliF5zIz" class="link-button" target="_blank">TikTok</a>
+            <a href="https://youtube.com/@cruxdihatdao?si=q3SUXpLa82vjVGrW" class="link-button" target="_blank">YouTube</a>
+        </div>
+        
+        <a href="#" class="bio-button" id="openModal">Tiểu sử & Câu chuyện</a>
+    </div>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 style="margin-top: 0;">Về tôi</h2>
+            <p style="line-height: 1.6; font-size: 16px;">Tôi là Phúc, một người sống im ắng lặng lẽ, thích khám phá những thứ mới và luôn tò mò về mọi thứ.</p>
+        </div>
+    </div>
+
+    <script>
+        var modal = document.getElementById("myModal");
+        var btn = document.getElementById("openModal");
+        var span = document.getElementsByClassName("close")[0];
+
+        btn.onclick = function(e) {
+            e.preventDefault();
+            modal.style.display = "block";
+        }
+
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
